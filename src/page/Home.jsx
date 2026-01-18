@@ -23,29 +23,66 @@ const projects = [
   {
     title: "Cutlist",
     description:
-      "A community-driven web platform built with React and Ant Design, featuring user posts, authentication, and a scalable Node.js backend.",
-    tags: ["React", "Ant Design", "Tailwind CSS", "Node.js", "MongoDB"],
+      "React + AntD community platform with posts, Tailwind for frontend and Node.js backend. Currently in testing phase.",
+    tags: ["React.js", "AntD", "Tailwind", "Node.js", "Express", "MongoDB"],
     image: cutlist,
     link: "https://cutlist.vercel.app/admin-login",
     repo: "https://github.com/emmasam1/cutlist.git",
+    login: { user: "8055120900", password: "1234" },
   },
   {
     title: "Withread",
     description:
-      "A modern social media application developed using Next.js, with smooth animations, responsive UI, and RESTful APIs.",
-    tags: ["Next.js", "Framer Motion", "Ant Design", "Node.js"],
+      "Next.js + AntD platform with posts, Tailwind for frontend and Node.js backend. A social media app",
+    tags: [
+      "Next.js",
+      "AntD",
+      "Tailwind",
+      "Framer Motion",
+      "Node.js",
+      "Express",
+      "MongoDB",
+    ],
     image: withread,
     link: "https://withread.vercel.app/dashboard",
     repo: "https://github.com/emmasam1/withread.git",
   },
   {
-    title: "Point of Sale System",
+    title: "Point of Sale",
     description:
-      "A full-featured POS system enabling inventory management, sales tracking, and analytics for small businesses.",
-    tags: ["React", "Tailwind CSS", "Node.js", "MongoDB"],
+      "React, Tailwind, AntD frontend and Node.js backend POS system with product management, sales tracking, and analytics.",
+    tags: ["React", "Tailwind", "AntD", "Node.js", "Express", "MongoDB"],
     image: pos,
-    link: "https://example.com",
+    link: "https://example.com/portfolio",
     repo: "https://github.com/you/portfolio",
+    login: {
+      user: "finderic84@gmail.com (cashier) and oyivosam12@gmail.com (admin)",
+      password: "123456@",
+    },
+  },
+  {
+    title: "Smart Schola",
+    description:
+      "A comprehensive Enterprise Resource Planning (ERP) solution for educational institutions. This full-stack platform streamlines administrative workflows, featuring role-based access control for admins and staff, automated financial tracking, and real-time student data management.",
+    tags: ["React", "Tailwind", "AntD", "Node.js", "Express", "MongoDB"],
+    image: smartSchola,
+    link: "https://paris-sms.vercel.app/",
+    // repo: "https://github.com/you/portfolio",
+    note: "Full live demo available upon request.",
+    // login: {
+    //   user: "Full live demo available upon request.",
+    //   password: "123456@",
+    // },
+  },
+  {
+    title: "Ilefund",
+    description:
+      "A sophisticated PropTech and FinTech platform designed to democratize real estate investment. The application enables users to save towards property ownership, purchase land or houses, and invest in high-growth real estate portfolios through fractionalized assets and automated savings plans.",
+    tags: ["React", "Tailwind", "Node.js", "Express", "MongoDB", "FinTech"],
+    image: ilefund, // Replace with your image variable
+    link: "https://ilefund.com/",
+    // repo: "https://github.com/you/ilefund-repo", // Link to your repo if public
+    note: "Production-ready application. A private staging demo with test credentials can be provided upon request for technical evaluation.",
   },
 ];
 
@@ -59,12 +96,12 @@ export default function Home() {
   /* ===================== WHATSAPP ===================== */
   const whatsappNumberOnly = useMemo(
     () => yourPhone.replace(/\D/g, ""),
-    [yourPhone]
+    [yourPhone],
   );
 
   const whatsappHref = useMemo(() => {
     const text = encodeURIComponent(
-      "Hello Halima, I came across your portfolio and would like to connect."
+      "Hello Halima, I came across your portfolio and would like to connect.",
     );
     return `https://wa.me/${whatsappNumberOnly}?text=${text}`;
   }, [whatsappNumberOnly]);
@@ -95,7 +132,7 @@ export default function Home() {
             message: values.message,
             to_email: yourEmail,
           },
-          "EsTzN-dWRv49434Ne"
+          "EsTzN-dWRv49434Ne",
         )
         .then(
           () => {
@@ -107,7 +144,7 @@ export default function Home() {
           () => {
             setLoading(false);
             antdMessage.error("Failed to send message");
-          }
+          },
         );
     });
   };
@@ -119,9 +156,15 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
           <span className="font-semibold text-violet-400">{yourName}</span>
           <div className="flex gap-6 text-sm">
-            <a href="#about" className="hover:text-violet-400">About</a>
-            <a href="#projects" className="hover:text-violet-400">Projects</a>
-            <a href="#contact" className="hover:text-violet-400">Contact</a>
+            <a href="#about" className="hover:text-violet-400">
+              About
+            </a>
+            <a href="#projects" className="hover:text-violet-400">
+              Projects
+            </a>
+            <a href="#contact" className="hover:text-violet-400">
+              Contact
+            </a>
           </div>
         </div>
       </nav>
@@ -141,8 +184,7 @@ export default function Home() {
         </h1>
 
         <p className="mt-4 max-w-2xl text-lg text-slate-400">
-          {yourRole} based in the UK, specialising in building reliable,
-          accessible and scalable web applications.
+          {yourRole} • I build modern apps with React, Next.js, Node.js, and scalable APIs.
         </p>
 
         <div className="mt-6 flex gap-4">
@@ -157,10 +199,10 @@ export default function Home() {
       <section id="about" className="max-w-4xl mx-auto px-4 py-20 text-center">
         <h2 className="text-3xl font-semibold mb-6">About Me</h2>
         <p className="text-slate-400 leading-relaxed text-lg">
-          I am a full-stack software engineer with experience delivering
-          production-ready applications using modern JavaScript frameworks.
-          I enjoy collaborating with teams, writing clean code, and building
-          solutions that solve real business problems.
+          I’m a passionate engineer who loves turning complex problems into
+          elegant solutions. With a focus on modern JavaScript frameworks and
+          backend scalability, I bring full-stack experience from idea to
+          deployment.
         </p>
       </section>
 
