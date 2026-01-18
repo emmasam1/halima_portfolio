@@ -17,6 +17,8 @@ import photo from "../assets/photo.jpg";
 import cutlist from "../assets/cutlist.png";
 import withread from "../assets/withread.jpeg";
 import pos from "../assets/pos.png";
+import smartSchola from "../assets/smartSchola.png";
+import ilefund from "../assets/ilefund.png";
 
 /* ===================== PROJECTS ===================== */
 const projects = [
@@ -184,7 +186,8 @@ export default function Home() {
         </h1>
 
         <p className="mt-4 max-w-2xl text-lg text-slate-400">
-          {yourRole} • I build modern apps with React, Next.js, Node.js, and scalable APIs.
+          {yourRole} • I build modern apps with React, Next.js, Node.js, and
+          scalable APIs.
         </p>
 
         <div className="mt-6 flex gap-4">
@@ -227,7 +230,11 @@ export default function Home() {
               onClick={() => showProject(p)}
             >
               <h3 className="text-lg font-medium">{p.title}</h3>
-              <p className="text-slate-400 text-sm mt-2">{p.description}</p>
+              <p className="text-gray-400">
+                {p.description?.length > 150
+                  ? `${p.description.slice(0, 150)}...`
+                  : p.description}
+              </p>
             </Card>
           ))}
         </div>
