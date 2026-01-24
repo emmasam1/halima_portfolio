@@ -5,8 +5,8 @@ import {
   Form,
   Input,
   Drawer,
-  message as antdMessage,
   Modal,
+  message as antdMessage,
 } from "antd";
 import { FaLinkedinIn, FaWhatsapp, FaGithub, FaPhone } from "react-icons/fa6";
 import { MdOutlineMail } from "react-icons/md";
@@ -25,85 +25,78 @@ const projects = [
   {
     title: "Cutlist",
     description:
-      "React + AntD community platform with posts, Tailwind for frontend and Node.js backend. Currently in testing phase.",
-    tags: ["React.js", "AntD", "Tailwind", "Node.js", "Express", "MongoDB"],
+      "A full-stack community platform featuring authentication, role-based admin access, post management, and scalable REST APIs. Designed for performance and maintainability.",
+    stacks: {
+      frontend: ["React.js", "AntD", "Tailwind"],
+      backend: ["Node.js", "Express", "MongoDB"],
+    },
     image: cutlist,
-    link: "https://cutlist.vercel.app/admin-login",
+    live: "https://cutlist.vercel.app/admin-login",
     repo: "https://github.com/emmasam1/cutlist.git",
-    login: { user: "8055120900", password: "1234" },
   },
   {
     title: "Withread",
     description:
-      "Next.js + AntD platform with posts, Tailwind for frontend and Node.js backend. A social media app",
-    tags: [
-      "Next.js",
-      "AntD",
-      "Tailwind",
-      "Framer Motion",
-      "Node.js",
-      "Express",
-      "MongoDB",
-    ],
+      "A modern social media application with animated UI, dashboards, and secure backend APIs. Built for scalability and smooth user experience.",
+    stacks: {
+      frontend: ["Next.js", "AntD", "Tailwind", "Framer Motion"],
+      backend: ["Node.js", "Express", "MongoDB"],
+    },
     image: withread,
-    link: "https://withread.vercel.app/dashboard",
+    live: "https://withread.vercel.app/dashboard",
     repo: "https://github.com/emmasam1/withread.git",
   },
   {
-    title: "Point of Sale",
+    title: "Point of Sale System",
     description:
-      "React, Tailwind, AntD frontend and Node.js backend POS system with product management, sales tracking, and analytics.",
-    tags: ["React", "Tailwind", "AntD", "Node.js", "Express", "MongoDB"],
-    image: pos,
-    link: "https://example.com/portfolio",
-    repo: "https://github.com/you/portfolio",
-    login: {
-      user: "finderic84@gmail.com (cashier) and oyivosam12@gmail.com (admin)",
-      password: "123456@",
+      "An enterprise-grade POS system with inventory management, sales tracking, analytics, and role-based access for admins and cashiers.",
+    stacks: {
+      frontend: ["React.js", "AntD", "Tailwind"],
+      backend: ["Node.js", "Express", "MongoDB"],
     },
+    image: pos,
+    live: "https://point-of-sales-liart.vercel.app/",
   },
   {
-    title: "Smart Schola",
+    title: "Smart Schola (ERP)",
     description:
-      "A comprehensive Enterprise Resource Planning (ERP) solution for educational institutions. This full-stack platform streamlines administrative workflows, featuring role-based access control for admins and staff, automated financial tracking, and real-time student data management.",
-    tags: ["React", "Tailwind", "AntD", "Node.js", "Express", "MongoDB"],
+      "A comprehensive school ERP platform covering academics, finance, staff management, and reporting. Used by real institutions in production.",
+    stacks: {
+      frontend: ["React.js", "AntD", "Tailwind"],
+      backend: ["Node.js", "Express", "MongoDB"],
+    },
     image: smartSchola,
-    link: "https://paris-sms.vercel.app/",
-    // repo: "https://github.com/you/portfolio",
-    note: "Full live demo available upon request.",
-    // login: {
-    //   user: "Full live demo available upon request.",
-    //   password: "123456@",
-    // },
+    live: "https://paris-sms.vercel.app/",
   },
   {
-    title: "Ilefund",
+    title: "Ilefund (PropTech / FinTech)",
     description:
-      "A sophisticated PropTech and FinTech platform designed to democratize real estate investment. The application enables users to save towards property ownership, purchase land or houses, and invest in high-growth real estate portfolios through fractionalized assets and automated savings plans.",
-    tags: ["React", "Tailwind", "Node.js", "Express", "MongoDB", "FinTech"],
-    image: ilefund, // Replace with your image variable
-    link: "https://ilefund.com/",
-    // repo: "https://github.com/you/ilefund-repo", // Link to your repo if public
-    note: "Production-ready application. A private staging demo with test credentials can be provided upon request for technical evaluation.",
+      "A real estate investment platform enabling users to save, invest, and purchase properties through automated financial workflows and secure APIs.",
+    stacks: {
+      frontend: ["React.js", "Tailwind"],
+      backend: ["Node.js", "Express", "MongoDB"],
+      other: ["FinTech", "Payments"],
+    },
+    image: ilefund,
+    live: "https://ilefund.com/",
   },
 ];
 
 export default function Home() {
-  /* ===================== PERSONAL DETAILS ===================== */
+  /* ===================== PERSONAL ===================== */
   const yourName = "Braimah Halima Ahmed";
   const yourRole = "Full-Stack Software Engineer";
   const yourEmail = "halima.braimah@gmail.com";
   const yourPhone = "+44 7393 121148";
 
-  /* ===================== WHATSAPP ===================== */
   const whatsappNumberOnly = useMemo(
     () => yourPhone.replace(/\D/g, ""),
-    [yourPhone],
+    [yourPhone]
   );
 
   const whatsappHref = useMemo(() => {
     const text = encodeURIComponent(
-      "Hello Halima, I came across your portfolio and would like to connect.",
+      "Hello Halima, I came across your portfolio and would like to connect."
     );
     return `https://wa.me/${whatsappNumberOnly}?text=${text}`;
   }, [whatsappNumberOnly]);
@@ -134,7 +127,7 @@ export default function Home() {
             message: values.message,
             to_email: yourEmail,
           },
-          "EsTzN-dWRv49434Ne",
+          "EsTzN-dWRv49434Ne"
         )
         .then(
           () => {
@@ -146,27 +139,21 @@ export default function Home() {
           () => {
             setLoading(false);
             antdMessage.error("Failed to send message");
-          },
+          }
         );
     });
   };
 
   return (
-    <div className="bg-slate-950 text-slate-100 font-sans">
+    <div className="bg-slate-950 text-slate-100">
       {/* ===================== NAV ===================== */}
       <nav className="sticky top-0 z-50 bg-slate-950/90 backdrop-blur border-b border-slate-800">
-        <div className="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+        <div className="max-w-6xl mx-auto px-4 py-3 flex justify-between">
           <span className="font-semibold text-violet-400">{yourName}</span>
           <div className="flex gap-6 text-sm">
-            <a href="#about" className="hover:text-violet-400">
-              About
-            </a>
-            <a href="#projects" className="hover:text-violet-400">
-              Projects
-            </a>
-            <a href="#contact" className="hover:text-violet-400">
-              Contact
-            </a>
+            <a href="#about" className="hover:text-violet-400">About</a>
+            <a href="#projects" className="hover:text-violet-400">Projects</a>
+            <a href="#contact" className="hover:text-violet-400">Contact</a>
           </div>
         </div>
       </nav>
@@ -175,25 +162,23 @@ export default function Home() {
       <section className="min-h-screen flex flex-col items-center justify-center text-center px-4">
         <motion.img
           src={photo}
-          alt="Braimah Halima Ahmed"
-          className="w-40 h-40 rounded-full border-4 border-violet-500 object-cover shadow-lg"
+          className="w-56 h-56 rounded-full border-4 border-violet-500 object-cover"
           animate={{ y: [-8, 8, -8] }}
           transition={{ duration: 6, repeat: Infinity }}
         />
 
         <h1 className="mt-6 text-4xl md:text-6xl font-semibold">
-          Hello, I’m <span className="text-violet-400">{yourName}</span>
+          Hi, I’m <span className="text-violet-400">{yourName}</span>
         </h1>
 
         <p className="mt-4 max-w-2xl text-lg text-slate-400">
-          {yourRole} • I build modern apps with React, Next.js, Node.js, and
-          scalable APIs.
+          Full-Stack Engineer building reliable, scalable, and production-ready
+          web applications.
         </p>
 
         <div className="mt-6 flex gap-4">
           <SocialBtn href={`mailto:${yourEmail}`} icon={<MdOutlineMail />} />
-          <SocialBtn href="https://github.com/" icon={<FaGithub />} />
-          <SocialBtn href="https://linkedin.com/" icon={<FaLinkedinIn />} />
+          <SocialBtn href="www.linkedin.com/in/halima-braimah-ahmed-88b993172" icon={<FaLinkedinIn />} />
           <SocialBtn href={whatsappHref} icon={<FaWhatsapp />} />
         </div>
       </section>
@@ -201,61 +186,107 @@ export default function Home() {
       {/* ===================== ABOUT ===================== */}
       <section id="about" className="max-w-4xl mx-auto px-4 py-20 text-center">
         <h2 className="text-3xl font-semibold mb-6">About Me</h2>
-        <p className="text-slate-400 leading-relaxed text-lg">
-          I’m a passionate engineer who loves turning complex problems into
-          elegant solutions. With a focus on modern JavaScript frameworks and
-          backend scalability, I bring full-stack experience from idea to
-          deployment.
+        <p className="text-slate-400 text-lg leading-relaxed">
+          I’m a results-driven Full-Stack Software Engineer with hands-on
+          experience building real-world products used by businesses and end
+          users. I specialize in React, Next.js, Node.js, and MongoDB, delivering
+          clean, maintainable code and scalable architectures.
+          <br />
+          I thrive in fast-paced teams, communicate clearly with stakeholders,
+          and take ownership from idea to deployment. If you’re looking for a
+          developer who can ship features, solve problems, and add value from
+          day one — I’m ready.
         </p>
       </section>
 
       {/* ===================== PROJECTS ===================== */}
       <section id="projects" className="max-w-6xl mx-auto px-4 py-20">
-        <h2 className="text-3xl font-semibold mb-10 text-center">
+        <h2 className="text-3xl font-semibold mb-12 text-center">
           Selected Projects
         </h2>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <motion.div
+          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+          variants={{
+            hidden: {},
+            show: { transition: { staggerChildren: 0.15 } },
+          }}
+        >
           {projects.map((p) => (
-            <Card
+            <motion.div
               key={p.title}
-              className="bg-slate-900 border-slate-800 rounded-xl cursor-pointer"
-              cover={
-                <img
-                  src={p.image}
-                  alt={p.title}
-                  className="h-48 w-full object-cover"
-                />
-              }
-              onClick={() => showProject(p)}
+              variants={{
+                hidden: { opacity: 0, y: 40 },
+                show: { opacity: 1, y: 0 },
+              }}
+              whileHover={{ y: -8 }}
             >
-              <h3 className="text-lg font-medium">{p.title}</h3>
-              <p className="text-gray-400">
-                {p.description?.length > 150
-                  ? `${p.description.slice(0, 150)}...`
-                  : p.description}
-              </p>
-            </Card>
+              <Card
+                onClick={() => showProject(p)}
+                className="bg-slate-900 border-slate-800 rounded-2xl cursor-pointer"
+                cover={
+                  <img
+                    src={p.image}
+                    alt={p.title}
+                    className="h-48 w-full object-cover"
+                  />
+                }
+              >
+                <h3 className="text-lg font-semibold">{p.title}</h3>
+                <p className="text-slate-400 text-sm mt-2">
+                  Click to view details
+                </p>
+              </Card>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </section>
 
       {/* ===================== PROJECT MODAL ===================== */}
       <Modal
         open={projectOpen}
-        title={selectedProject?.title}
         onCancel={() => setProjectOpen(false)}
         footer={null}
         centered
+        title={selectedProject?.title}
       >
         {selectedProject && (
           <>
-            <p>{selectedProject.description}</p>
-            <ul className="list-disc ml-5 mt-4">
-              {selectedProject.tags.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
+            <p className="mb-4">{selectedProject.description}</p>
+
+            {Object.entries(selectedProject.stacks).map(([key, items]) => (
+              <div key={key} className="mb-3">
+                <strong className="capitalize">{key}:</strong>
+                <div className="flex flex-wrap gap-2 mt-1">
+                  {items.map((tech) => (
+                    <span
+                      key={tech}
+                      className="text-xs px-2 py-1 rounded-full bg-slate-200 text-slate-900"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+
+            <div className="flex gap-3 mt-6">
+              <Button type="primary" href={selectedProject.live} target="_blank">
+                View Live Demo
+              </Button>
+              {selectedProject.repo && (
+                <Button
+                  icon={<FaGithub />}
+                  href={selectedProject.repo}
+                  target="_blank"
+                >
+                  GitHub
+                </Button>
+              )}
+            </div>
           </>
         )}
       </Modal>
@@ -264,10 +295,10 @@ export default function Home() {
       <section id="contact" className="bg-slate-900 py-20 text-center">
         <h2 className="text-3xl font-semibold mb-4">Get in Touch</h2>
         <p className="text-slate-400 mb-6">
-          Open to UK-based roles, remote opportunities, and freelance work.
+          Available for UK roles, remote opportunities, and contract work.
         </p>
 
-        <div className="flex justify-center gap-4 flex-wrap">
+        <div className="flex justify-center gap-4">
           <Button type="primary" onClick={() => setOpen(true)}>
             Send a Message
           </Button>
@@ -281,7 +312,7 @@ export default function Home() {
       </section>
 
       <footer className="py-6 text-center text-slate-500 text-sm">
-        © {new Date().getFullYear()} {yourName}. UK-based Full-Stack Engineer.
+        © {new Date().getFullYear()} {yourName}
       </footer>
 
       {/* ===================== CONTACT DRAWER ===================== */}
